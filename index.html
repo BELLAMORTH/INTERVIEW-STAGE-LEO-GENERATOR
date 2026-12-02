@@ -98,7 +98,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20p
 
   <div class="card result">
     <label>Total Score</label>
-    <div class="total"><span id="total">0</span><small> / 100</small></div>
+    <div class="total"><span id="total">0</span><small> / 120</small></div>
     <div id="pct" style="color:var(--muted);margin-top:4px"></div>
     <div id="badge"></div>
     <div class="grid" style="margin-top:16px;text-align:left">
@@ -140,7 +140,9 @@ var Q=[
 ["Case: Pelanggaran oleh Teman / Atasan","Jika teman atau atasan anda melanggar SOP / peraturan LSPD, apa yang akan anda lakukan? Jelaskan alur pelaporan yang anda pilih dan alasannya."],
 ["Case: Chain of Command","Atasan anda memberikan perintah yang menurut anda tidak sesuai SOP atau berpotensi membahayakan warga maupun rekan. Apa yang akan anda lakukan? Bagaimana anda menyampaikan keberatan tanpa merusak chain of command?"],
 ["Case: Use of Force & De-escalation","Anda melakukan traffic stop dan suspek menolak mengikuti perintah. Suspek terlihat memegang sesuatu yang tidak jelas, dan banyak warga berkerumun serta merekam. Bagaimana anda menanganinya? Jelaskan kapan anda melakukan de-escalation, kapan meminta backup, dan kapan penggunaan force dibenarkan."],
-["Komitmen & Aktivitas","Bagaimana anda akan menjaga aktivitas dan komitmen anda di LSPD? Apa yang anda lakukan jika sedang sibuk di dunia nyata atau mulai bosan dengan duty? Bagaimana anda membagi waktu?"]
+["Komitmen & Aktivitas","Bagaimana anda akan menjaga aktivitas dan komitmen anda di LSPD? Apa yang anda lakukan jika sedang sibuk di dunia nyata atau mulai bosan dengan duty? Bagaimana anda membagi waktu?"],
+["Kesediaan Mematuhi Peraturan LSPD (Pertanyaan Penting)","Apakah kamu bersedia menerima dan mematuhi seluruh peraturan yang berlaku di LSPD, dan siap menerima konsekuensi jika melanggar aturan apapun yang tertulis dan dinaungi oleh LSPD?"],
+["Case: Suap oleh Atasan & Ancaman (Pertanyaan Penting)","Jika satu situasi kamu melihat atasanmu seperti Deputy Chief atau Chief of Police melakukan suap, dan dia mengancam anda untuk tidak membocorkannya. Apa yang akan anda lakukan, mengingat dia adalah atasanmu?"]
 ];
 var KEY="lspd_interview_v2";
 var box=document.getElementById("questions");
@@ -161,12 +163,12 @@ function calc(){
     if(!isNaN(v)){if(v>10){v=10;el.value=10}if(v<1){v=1;el.value=1}sum+=v;filled++}
   });
   document.getElementById("total").textContent=sum;
-  document.getElementById("pct").textContent=filled+" dari "+Q.length+" pertanyaan sudah dinilai ("+sum+"%)";
+  document.getElementById("pct").textContent=filled+" dari "+Q.length+" pertanyaan sudah dinilai ("+Math.round(sum/(Q.length*10)*100)+"%)";
   var b=document.getElementById("badge");
   if(filled<Q.length){b.innerHTML="";return}
   var t,c;
-  if(sum>=70){t="Rekomendasi: LULUS";c="var(--ok)"}
-  else if(sum>=50){t="Rekomendasi: PERTIMBANGAN";c="var(--warn)"}
+  if(sum>=84){t="Rekomendasi: LULUS";c="var(--ok)"}
+  else if(sum>=60){t="Rekomendasi: PERTIMBANGAN";c="var(--warn)"}
   else{t="Rekomendasi: TIDAK LULUS";c="var(--bad)"}
   b.innerHTML='<span class="badge" style="background:'+c+'">'+t+'</span>';
 }
