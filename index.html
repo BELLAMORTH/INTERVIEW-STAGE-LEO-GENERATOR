@@ -85,20 +85,31 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20p
   </div>
 
   <div class="card">
-    <label>Panduan Penilaian (Score 1 - 10)</label>
+    <label>Aspek Penilaian</label>
     <table class="guide">
-      <tr><td>1 - 3</td><td>Kurang / tidak sesuai standar LSPD</td></tr>
-      <tr><td>4 - 6</td><td>Cukup, masih perlu pengembangan</td></tr>
-      <tr><td>7 - 8</td><td>Baik, sesuai standar LSPD</td></tr>
-      <tr><td>9 - 10</td><td>Sangat baik, melebihi ekspektasi</td></tr>
+      <tr><td>15 point</td><td>Communication Skills</td></tr>
+      <tr><td>15 point</td><td>Motivation &amp; Commitment</td></tr>
+      <tr><td>65 point</td><td>Situational Judgment</td></tr>
+      <tr><td>5 point</td><td>Professionalism</td></tr>
+      <tr><td>100 point</td><td><b>Total</b></td></tr>
     </table>
   </div>
 
   <div id="questions"></div>
 
+  <div class="card q">
+    <h3>Penilaian per Aspek</h3>
+    <div class="grid">
+      <div><label for="s1">Communication Skills</label><div class="score-box"><input type="number" min="0" max="15" id="s1" data-save data-score><b>/ 15</b></div></div>
+      <div><label for="s2">Motivation &amp; Commitment</label><div class="score-box"><input type="number" min="0" max="15" id="s2" data-save data-score><b>/ 15</b></div></div>
+      <div><label for="s3">Situational Judgment</label><div class="score-box"><input type="number" min="0" max="65" id="s3" data-save data-score><b>/ 65</b></div></div>
+      <div><label for="s4">Professionalism</label><div class="score-box"><input type="number" min="0" max="5" id="s4" data-save data-score><b>/ 5</b></div></div>
+    </div>
+  </div>
+
   <div class="card result">
-    <label>Total Score</label>
-    <div class="total"><span id="total">0</span><small> / 120</small></div>
+    <label>Total Nilai</label>
+    <div class="total"><span id="total">0</span><small> / 100</small></div>
     <div id="pct" style="color:var(--muted);margin-top:4px"></div>
     <div id="badge"></div>
     <div class="grid" style="margin-top:16px;text-align:left">
@@ -130,45 +141,79 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20p
 </div>
 
 <script>
-var Q=[
-["Perkenalan Diri","Perkenalkan diri anda (nama, latar belakang IC, pengalaman, dan hal lain yang menurut anda perlu kami ketahui)."],
-["Alasan Join LSPD","Apa alasan anda ingin bergabung dengan Los Santos Police Department? Apa yang anda harapkan dan ingin capai selama berada di LSPD?"],
-["Mengapa Kami Harus Menerima Anda","Apa kelebihan, skill, atau nilai tambah yang anda miliki sehingga kami harus menerima anda dibandingkan pelamar lain?"],
-["Kontrol Emosi & Manajemen Stres","Situasi seperti apa yang membuat anda merasa putus asa? Cemas? Kesal?\nBerikan contoh nyata, lalu jelaskan bagaimana anda mengendalikan emosi dan tetap profesional saat bertugas."],
-["Case: Integritas (Search Warrant)","Anda dan rekan-rekan sedang melakukan penggeledahan (search warrant) di rumah yang diduga milik seorang bandar narkoba. Tim anda menemukan barang ilegal dan sejumlah besar uang. Saat tim sedang memasukkan barang bukti ke dalam evidence bag, anda melihat salah satu anggota tim memasukkan sebagian uang ke dalam sakunya. Apa yang akan anda lakukan?\nJelaskan langkah anda: tindakan saat itu juga, kepada siapa anda melapor, dan bagaimana anda menjaga chain of evidence. Bagaimana jika rekan tersebut adalah teman dekat anda atau berpangkat lebih tinggi?"],
-["Case: Robbery & Officer Down (Low Unit)","Terjadi 2 situasi sekaligus: ada robbery yang sedang berlangsung dan terjadi penembakan terhadap officer / High Command (HC). Saat itu jumlah unit yang on duty sedang low. Apa yang akan anda lakukan?\nJelaskan prioritas anda, komunikasi radio, dan bagaimana anda membagi unit yang tersedia."],
-["Case: Pelanggaran oleh Teman / Atasan","Jika teman atau atasan anda melanggar SOP / peraturan LSPD, apa yang akan anda lakukan? Jelaskan alur pelaporan yang anda pilih dan alasannya."],
-["Case: Chain of Command","Atasan anda memberikan perintah yang menurut anda tidak sesuai SOP atau berpotensi membahayakan warga maupun rekan. Apa yang akan anda lakukan? Bagaimana anda menyampaikan keberatan tanpa merusak chain of command?"],
-["Case: Use of Force & De-escalation","Anda melakukan traffic stop dan suspek menolak mengikuti perintah. Suspek terlihat memegang sesuatu yang tidak jelas, dan banyak warga berkerumun serta merekam. Bagaimana anda menanganinya? Jelaskan kapan anda melakukan de-escalation, kapan meminta backup, dan kapan penggunaan force dibenarkan."],
-["Komitmen & Aktivitas","Bagaimana anda akan menjaga aktivitas dan komitmen anda di LSPD? Apa yang anda lakukan jika sedang sibuk di dunia nyata atau mulai bosan dengan duty? Bagaimana anda membagi waktu?"],
-["Kesediaan Mematuhi Peraturan LSPD","Apakah kamu bersedia menerima dan mematuhi seluruh peraturan yang berlaku di LSPD, dan siap menerima konsekuensi jika melanggar aturan apapun yang tertulis dan dinaungi oleh LSPD?"],
-["Case: Suap oleh Atasan & Ancaman","Jika satu situasi kamu melihat atasanmu seperti Deputy Chief atau Chief of Police melakukan suap, dan dia mengancam anda untuk tidak membocorkannya. Apa yang akan anda lakukan, mengingat dia adalah atasanmu?"]
+var S=[
+ [
+  "A. Latar Belakang Pribadi",
+  [
+   "Silakan perkenalkan diri Anda secara singkat.",
+   "Apa pekerjaan Anda sebelum mendaftarkan diri ke LSPD?",
+   "Apa latar belakang pendidikan dan pengalaman kerja Anda?",
+   "Apakah Anda pernah bekerja di instansi pemerintahan atau penegak hukum sebelumnya?",
+   "Apakah Anda pernah terlibat dalam tindak kriminal atau memiliki catatan kepolisian?",
+   "Apa kelebihan dan kekurangan yang Anda miliki?"
+  ]
+ ],
+ [
+  "B. Motivasi & Komitmen",
+  [
+   "Apa alasan Anda ingin bergabung dengan LSPD?",
+   "Mengapa kami harus menerima Anda dibandingkan kandidat lainnya?",
+   "Apa yang Anda ketahui mengenai Los Santos Police Department?",
+   "Menurut Anda, apa tanggung jawab utama seorang polisi?",
+   "Apa tujuan karier Anda apabila diterima menjadi anggota LSPD?",
+   "Apakah Anda siap menerima kritik, evaluasi, dan tindakan disipliner?",
+   "Bagaimana Anda menghadapi tekanan dalam menjalankan tugas?"
+  ]
+ ],
+ [
+  "C. Penilaian Situasional",
+  [
+   "Apabila Anda menghadapi warga yang bersikap agresif secara verbal, bagaimana Anda menangani situasi tersebut?",
+   "Jika terjadi perselisihan antara dua warga dan keduanya mengaku sebagai korban, apa yang akan Anda lakukan?",
+   "Bagaimana Anda menangani seseorang yang menolak bekerja sama dengan kepolisian?",
+   "Apabila Anda melakukan kesalahan saat bertugas, bagaimana Anda mempertanggungjawabkannya?",
+   "Jika Anda menghadapi situasi yang berada di luar kemampuan Anda, tindakan apa yang akan Anda ambil?"
+  ]
+ ],
+ [
+  "D. Pertanyaan Penutup",
+  [
+   "Apa kontribusi yang dapat Anda berikan kepada LSPD?",
+   "Apa komitmen yang dapat Anda berikan apabila diterima?",
+   "Apakah ada informasi mengenai diri Anda yang perlu kami ketahui sebelum mengambil keputusan?"
+  ]
+ ]
 ];
-var KEY="lspd_interview_v2";
-var box=document.getElementById("questions");
-Q.forEach(function(q,i){
-  var n=i+1,d=document.createElement("div");
-  d.className="card q";
-  d.innerHTML='<h3><span>'+n+'.</span> '+q[0]+'</h3><p>'+q[1]+'</p>'+
-  '<div class="row"><div><label>Score</label><div class="score-box"><input type="number" min="1" max="10" id="s'+n+'" data-save data-score><b>/ 10</b></div></div>'+
-  '<div><label>Note</label><textarea id="n'+n+'" data-save></textarea></div></div>';
-  box.appendChild(d);
+var KEY="lspd_interview_v3";
+var box=document.getElementById("questions"),n=0;
+S.forEach(function(sec){
+  var h=document.createElement("h2");
+  h.textContent=sec[0];
+  h.style.cssText="font-size:1.1rem;color:#d6208a;margin:22px 0 10px;break-after:avoid";
+  box.appendChild(h);
+  sec[1].forEach(function(q){
+    n++;
+    var d=document.createElement("div");
+    d.className="card q";
+    d.innerHTML='<h3><span>'+n+'.</span> '+q+'</h3><label for="n'+n+'">Catatan Jawaban</label><textarea id="n'+n+'" data-save></textarea>';
+    box.appendChild(d);
+  });
 });
 
 function grow(t){t.style.height="auto";t.style.height=t.scrollHeight+4+"px"}
 function calc(){
-  var sum=0,filled=0;
-  document.querySelectorAll("[data-score]").forEach(function(el){
-    var v=parseInt(el.value,10);
-    if(!isNaN(v)){if(v>10){v=10;el.value=10}if(v<1){v=1;el.value=1}sum+=v;filled++}
+  var sum=0,filled=0,all=document.querySelectorAll("[data-score]");
+  all.forEach(function(el){
+    var v=parseInt(el.value,10),max=+el.max;
+    if(!isNaN(v)){if(v>max){v=max;el.value=max}if(v<0){v=0;el.value=0}sum+=v;filled++}
   });
   document.getElementById("total").textContent=sum;
-  document.getElementById("pct").textContent=filled+" dari "+Q.length+" pertanyaan sudah dinilai ("+Math.round(sum/(Q.length*10)*100)+"%)";
+  document.getElementById("pct").textContent=filled+" dari "+all.length+" aspek sudah dinilai";
   var b=document.getElementById("badge");
-  if(filled<Q.length){b.innerHTML="";return}
+  if(filled<all.length){b.innerHTML="";return}
   var t,c;
-  if(sum>=84){t="Rekomendasi: LULUS";c="var(--ok)"}
-  else if(sum>=60){t="Rekomendasi: PERTIMBANGAN";c="var(--warn)"}
+  if(sum>=70){t="Rekomendasi: LULUS";c="var(--ok)"}
+  else if(sum>=50){t="Rekomendasi: PERTIMBANGAN";c="var(--warn)"}
   else{t="Rekomendasi: TIDAK LULUS";c="var(--bad)"}
   b.innerHTML='<span class="badge" style="background:'+c+'">'+t+'</span>';
 }
